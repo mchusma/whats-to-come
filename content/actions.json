@@ -1,0 +1,428 @@
+{
+ "rest": {
+  "target": "none",
+  "about": "Do nothing much and enjoy it",
+  "say": "{a} does nothing in particular, happily.",
+  "lean": {
+   "restlessness": -0.3
+  },
+  "effect": {
+   "mood": "calm"
+  }
+ },
+ "pursue_want": {
+  "target": "none",
+  "about": "Make progress on what they want most right now",
+  "say": "{a} puts in some time. The goal: {want}.",
+  "base": 0.8,
+  "lean": {
+   "restlessness": 0.15
+  },
+  "effect": {
+   "mood": "hopeful",
+   "want": 25
+  }
+ },
+ "use": {
+  "target": "thing",
+  "about": "Spend time with {thing}",
+  "say": "{a} {use}.",
+  "base": 0.2,
+  "effect": {
+   "mood": "content"
+  }
+ },
+ "go": {
+  "target": "place",
+  "about": "Go to {place}",
+  "say": "{a} heads to {place}.",
+  "lean": {
+   "restlessness": 0.25
+  }
+ },
+ "chat": {
+  "target": "person",
+  "label": "Chat",
+  "about": "Have an easy chat with {b}",
+  "say": "{a} and {b} talk about nothing important.",
+  "base": 0.8,
+  "lean": {
+   "warmth": 0.1
+  },
+  "effect": {
+   "closeness": 3,
+   "tension": -3
+  }
+ },
+ "joke": {
+  "target": "person",
+  "label": "Tease",
+  "about": "Tease {b} or play a harmless joke on them",
+  "say": "{a} teases {b}.",
+  "lean": {
+   "playfulness": 0.35
+  },
+  "effect": {
+   "closeness": 3,
+   "mood": "amused"
+  }
+ },
+ "help": {
+  "target": "person",
+  "label": "Help out",
+  "about": "Help {b} with something they care about",
+  "say": "{a} helps {b} out.",
+  "lean": {
+   "warmth": 0.3
+  },
+  "weight": 2,
+  "effect": {
+   "closeness": 6,
+   "tension": -6,
+   "mood": "grateful"
+  }
+ },
+ "gift": {
+  "target": "person",
+  "label": "Give a small gift ($5)",
+  "about": "Give {b} a small, thoughtful gift",
+  "say": "{a} gives {b} something small and thoughtful.",
+  "base": -0.8,
+  "lean": {
+   "warmth": 0.25
+  },
+  "cost": 5,
+  "weight": 2,
+  "effect": {
+   "closeness": 6,
+   "spark": 2,
+   "mood": "touched"
+  }
+ },
+ "confide": {
+  "target": "person",
+  "label": "Open up",
+  "about": "Tell {b} something personal and true",
+  "say": "{a} tells {b} something they don't usually say out loud.",
+  "base": -0.3,
+  "lean": {
+   "warmth": 0.15,
+   "boldness": 0.1
+  },
+  "needs": {
+   "closeness": 40
+  },
+  "weight": 2,
+  "effect": {
+   "closeness": 9,
+   "tension": -5,
+   "mood": "tender"
+  }
+ },
+ "gossip": {
+  "target": "person",
+  "about": "Tell {b} some news about somebody else",
+  "say": "{a} tells {b} some news: {news}",
+  "base": 0.1,
+  "lean": {
+   "playfulness": 0.2
+  },
+  "needs": {
+   "closeness": 20,
+   "news": true
+  },
+  "weight": 2,
+  "effect": {
+   "closeness": 2
+  }
+ },
+ "argue": {
+  "target": "person",
+  "label": "Have it out",
+  "about": "Have it out with {b} about what is bothering them",
+  "say": "{a} and {b} have it out.",
+  "base": 0.3,
+  "lean": {
+   "boldness": 0.35,
+   "warmth": -0.15
+  },
+  "needs": {
+   "tension": 25
+  },
+  "weight": 3,
+  "effect": {
+   "closeness": -5,
+   "tension": 10,
+   "mood": "upset"
+  },
+  "self": {
+   "closeness": -3,
+   "tension": -20,
+   "mood": "spent"
+  }
+ },
+ "apologize": {
+  "target": "person",
+  "label": "Apologize",
+  "about": "Apologize to {b} and try to make things right",
+  "say": "{a} says sorry to {b}.",
+  "base": 0.5,
+  "lean": {
+   "warmth": 0.35
+  },
+  "needs": {
+   "anyTension": 20
+  },
+  "asks": "accepts the apology",
+  "weight": 3,
+  "yes": {
+   "say": "{b} accepts it.",
+   "effect": {
+    "closeness": 6,
+    "tension": -35,
+    "mood": "relieved"
+   }
+  },
+  "no": {
+   "say": "{b} isn't ready.",
+   "effect": {
+    "tension": 4,
+    "mood": "stung"
+   }
+  }
+ },
+ "flirt": {
+  "target": "person",
+  "romance": true,
+  "label": "Flirt",
+  "about": "Flirt with {b}",
+  "say": "{a} flirts with {b}.",
+  "base": 0.3,
+  "lean": {
+   "boldness": 0.25,
+   "playfulness": 0.15
+  },
+  "needs": {
+   "spark": 20
+  },
+  "asks": "enjoys it and flirts back",
+  "weight": 2,
+  "yes": {
+   "say": "{b} flirts right back.",
+   "effect": {
+    "spark": 10,
+    "closeness": 3,
+    "mood": "giddy"
+   }
+  },
+  "no": {
+   "say": "{b} lets it go by.",
+   "effect": {
+    "spark": -5,
+    "mood": "embarrassed"
+   }
+  }
+ },
+ "date": {
+  "target": "person",
+  "romance": true,
+  "label": "Ask on a date",
+  "about": "Ask {b} on a date",
+  "say": "{a} asks {b} on a date.",
+  "base": 0.2,
+  "lean": {
+   "boldness": 0.35
+  },
+  "needs": {
+   "spark": 35,
+   "closeness": 25
+  },
+  "asks": "says yes to the date",
+  "weight": 3,
+  "yes": {
+   "say": "They go, and it's lovely.",
+   "effect": {
+    "spark": 14,
+    "closeness": 8,
+    "mood": "glowing"
+   }
+  },
+  "no": {
+   "say": "{b} says no, kindly.",
+   "effect": {
+    "spark": -10,
+    "mood": "crushed"
+   }
+  }
+ },
+ "kiss": {
+  "target": "person",
+  "romance": true,
+  "label": "Kiss",
+  "about": "Try to kiss {b}",
+  "say": "{a} leans in to kiss {b}.",
+  "base": 0.1,
+  "lean": {
+   "boldness": 0.3
+  },
+  "needs": {
+   "spark": 55,
+   "closeness": 35
+  },
+  "asks": "kisses back",
+  "weight": 3,
+  "yes": {
+   "say": "{b} kisses back.",
+   "effect": {
+    "spark": 14,
+    "closeness": 6,
+    "mood": "glowing"
+   }
+  },
+  "no": {
+   "say": "{b} turns their head.",
+   "effect": {
+    "spark": -12,
+    "tension": 8,
+    "mood": "mortified"
+   }
+  }
+ },
+ "couple": {
+  "target": "person",
+  "romance": true,
+  "label": "Ask to be together",
+  "about": "Ask {b} to be a couple",
+  "say": "{a} asks {b} to be together, properly.",
+  "base": 0.4,
+  "lean": {
+   "boldness": 0.2,
+   "warmth": 0.15
+  },
+  "needs": {
+   "spark": 60,
+   "closeness": 50,
+   "status": [
+    "none",
+    "exes"
+   ]
+  },
+  "asks": "agrees to be a couple",
+  "weight": 4,
+  "yes": {
+   "say": "{b} says yes.",
+   "effect": {
+    "spark": 10,
+    "closeness": 10,
+    "status": "dating",
+    "mood": "glowing"
+   }
+  },
+  "no": {
+   "say": "{b} isn't there yet.",
+   "effect": {
+    "spark": -8,
+    "tension": 10,
+    "mood": "heartsick"
+   }
+  }
+ },
+ "move_in": {
+  "target": "person",
+  "romance": true,
+  "label": "Ask to live together",
+  "about": "Ask {b} to live together",
+  "say": "{a} asks {b} to live together.",
+  "base": 0.2,
+  "lean": {
+   "boldness": 0.2
+  },
+  "needs": {
+   "spark": 60,
+   "closeness": 70,
+   "status": [
+    "dating"
+   ]
+  },
+  "asks": "agrees to live together",
+  "weight": 4,
+  "yes": {
+   "say": "{b} starts packing.",
+   "effect": {
+    "closeness": 10,
+    "status": "living together",
+    "mood": "glowing"
+   }
+  },
+  "no": {
+   "say": "{b} likes their own front door.",
+   "effect": {
+    "tension": 10,
+    "mood": "uncertain"
+   }
+  }
+ },
+ "marry": {
+  "target": "person",
+  "romance": true,
+  "label": "Propose",
+  "about": "Ask {b} to get married",
+  "say": "{a} proposes to {b}.",
+  "lean": {
+   "boldness": 0.25,
+   "warmth": 0.1
+  },
+  "needs": {
+   "spark": 70,
+   "closeness": 85,
+   "status": [
+    "living together"
+   ]
+  },
+  "asks": "says yes to marrying",
+  "weight": 5,
+  "yes": {
+   "say": "{b} says yes before the question is finished.",
+   "effect": {
+    "closeness": 10,
+    "status": "married",
+    "mood": "glowing"
+   }
+  },
+  "no": {
+   "say": "{b} loves them, and says no.",
+   "effect": {
+    "spark": -5,
+    "tension": 15,
+    "mood": "heartsick"
+   }
+  }
+ },
+ "break_up": {
+  "target": "person",
+  "romance": true,
+  "label": "Break up",
+  "about": "End the relationship with {b}",
+  "say": "{a} ends things with {b}.",
+  "base": -1,
+  "lean": {
+   "boldness": 0.15
+  },
+  "needs": {
+   "tension": 45,
+   "status": [
+    "dating",
+    "living together",
+    "married"
+   ]
+  },
+  "weight": 5,
+  "effect": {
+   "spark": -30,
+   "closeness": -20,
+   "tension": 15,
+   "status": "exes",
+   "mood": "heartbroken"
+  }
+ }
+}

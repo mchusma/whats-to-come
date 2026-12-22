@@ -1,0 +1,12 @@
+{
+  "name": "whats-to-come-prototype",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "play": "node src/server.ts",
+    "week": "node src/week.ts",
+    "personalities": "node src/personalities.ts",
+    "test": "node --test --test-concurrency=1 test/proto.test.ts"
+  }
+}

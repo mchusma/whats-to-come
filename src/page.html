@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What's to Come</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3B2454;--soft:#6F5C85;--milk:#FFFCF4;--sun:#FFD84D;--sea:#14868F;--guava:#C9384B;--mint:#D3EFE9;--lav:#EDE5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--mint);color:var(--ink);font:16px/1.45 Gabarito,system-ui,sans-serif;height:100vh;display:grid;grid-template:auto 1fr/250px 1fr 340px}
+h1,h2{font-family:'Bagel Fat One',Gabarito,sans-serif;font-weight:400;margin:0;line-height:1.15}h1{font-size:26px}h2{font-size:22px}h3{font-size:15px;margin:16px 0 4px}p{margin:0 0 8px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 20px;background:var(--ink);color:var(--milk)}header .sp{flex:1}
+button,select,input,textarea{font:inherit;color:inherit}button{border:0;border-radius:18px;padding:7px 14px;background:var(--lav);cursor:pointer;font-weight:500}button:hover{filter:brightness(.96)}header button{color:var(--ink)}button.go{background:var(--sun);color:var(--ink);font-weight:700}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--guava);outline-offset:2px}header select{color:var(--ink);border:0;border-radius:18px;padding:7px 12px;background:var(--milk)}
+nav,aside,main{overflow:auto;padding:16px 20px;min-height:0}aside{background:var(--milk)}
+.place{display:block;width:100%;text-align:left;background:none;border-radius:14px;padding:9px 12px;margin-bottom:4px;font-weight:700}.place[aria-current=true]{background:var(--milk)}.place small{display:block;font-weight:400;color:var(--soft)}
+.chip{padding:3px 11px;margin:0 4px 6px 0;background:#fff}.chip[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+main{display:flex;flex-direction:column;padding:0}#feed{flex:1;overflow:auto;padding:16px 24px}.when{font-weight:700;margin:18px 0 6px;color:var(--sea)}
+.ev{padding:5px 0;max-width:68ch;color:var(--soft)}.ev.big{color:var(--ink);font-weight:500}.ev.news{background:var(--sun);color:var(--ink);padding:10px 14px;border-radius:14px;margin:8px 0}.scene{white-space:pre-line;font-weight:400;border-left:4px solid var(--sun);padding-left:12px;margin:4px 0 6px}.odds{font-size:13.5px;color:var(--soft);font-weight:400}
+#tell{display:flex;gap:8px;padding:12px 24px;background:#BFE4DD}#tell textarea,#say input{flex:1;border:0;border-radius:14px;padding:9px 13px;background:#fff;resize:none;min-width:0}
+#talk{display:flex;flex-direction:column;gap:6px;margin:10px 0}.line{padding:8px 12px;border-radius:14px;background:var(--lav);max-width:88%;overflow-wrap:anywhere}.line.me{align-self:flex-end;background:var(--mint)}#say{display:flex;gap:6px}
+.ask{background:var(--guava);color:#fff;border-radius:14px;padding:12px 14px;margin:0 24px 12px}.ask button{margin-right:6px;color:var(--ink)}#err{background:var(--guava);color:#fff;padding:8px 24px}#err:empty{display:none}.note{color:var(--soft);font-size:14.5px}label{white-space:nowrap}
+@media(max-width:980px){body{display:block;height:auto}#feed{max-height:55vh}}
+</style></head><body>
+<header><h1 id="name"></h1><span id="when"></span><span id="money"></span><span class="sp"></span><label><input type="checkbox" id="odds"> Show the odds</label><select id="worlds" aria-label="World"></select><button id="create">New world</button><button id="reset">Start over</button><button class="go" id="next">Let time pass</button></header>
+<nav><div id="places"></div><p class="note" id="mode"></p></nav>
+<main><div id="err" role="alert"></div><div id="feed" aria-live="polite"></div><div id="asks"></div><form id="tell"><textarea id="story" rows="2" aria-label="Tell your story" placeholder="Tell your story. For example: I want to start a town where everyone sings instead of talking."></textarea><button class="go" id="tellb">Make it so</button></form></main>
+<aside id="who"></aside>
+<script>
+let S,sel,busy=false,creating=false;const $=i=>document.getElementById(i);
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(p))k.startsWith('on')?e[k]=v:k in e&&k!=='list'?e[k]=v:e.setAttribute(k,v);e.append(...c.filter(x=>x!=null&&x!==false));return e};
+async function send(path,body={}){if(busy)return false;busy=true;lock();$('err').textContent='';let ok=false;try{const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();ok=r.ok;if(!ok)$('err').textContent=j.error;S=ok?j:j.state??S}catch{$('err').textContent='The game stopped answering. Check that it is still running in the terminal.'}busy=false;draw();return ok}
+function lock(){document.querySelectorAll('button,select').forEach(b=>b.disabled=busy);$('next').textContent=busy?'Thinking…':'Let time pass'}
+function draw(){
+ if(!S.people[sel])sel=S.places.find(p=>p.id===S.you.place)?.people[0]??Object.keys(S.people)[0];
+ $('name').textContent=S.name;$('when').textContent=`Day ${S.day}, ${S.slot}`;$('money').textContent=`${S.you.name}, $${S.you.money}`;
+ $('worlds').replaceChildren(...S.worlds.map(w=>el('option',{value:w,selected:w===S.world,textContent:w.replaceAll('-',' ')})));
+ $('mode').textContent=S.mode==='live'?`Live. $${S.usage.spent.toFixed(4)} spent this run.${S.usage.lastError?' Last problem: '+S.usage.lastError:''}`:S.mode==='stand-in'?'Running without AI. Choices are rough guesses until you add a key to prototype/.env and restart.':'Spending limit reached, so choices are rough guesses. Raise MAX_SPEND in .env and restart.';
+ $('places').replaceChildren(...S.places.map(p=>el('div',{},el('button',{className:'place','aria-current':String(p.id===S.you.place),title:p.about,onclick:()=>send('go',{place:p.id})},p.name,el('small',{},p.id===S.you.place?`${S.you.name} is here`:'Go here')),el('div',{style:'padding-left:12px'},...p.people.map(i=>el('button',{className:'chip','aria-pressed':String(i===sel),onclick:()=>{sel=i;draw()}},S.people[i].name))))));
+ const f=$('feed'),odds=$('odds').checked,pct=o=>o.map(x=>`${x.label} ${Math.round(x.p*100)}%`).join(', ');let last='';const out=[];
+ if(!S.feed.length)out.push(el('p',{style:'max-width:60ch'},S.premise),el('p',{className:'note'},'Pick somebody on the left and say hello, or let time pass and see what everyone does.'));
+ for(const e of S.feed){const k=`Day ${e.day}, ${e.slot}`;if(k!==last)out.push(el('div',{className:'when'},last=k));out.push(el('div',{className:'ev'+(!e.who.length?' news':e.weight>=3||e.who.includes('you')?' big':'')},e.text,e.scene&&el('div',{className:'scene'},e.scene),odds&&e.odds&&el('div',{className:'odds'},`Could have: ${pct(e.odds)}${e.standIn?' (rough guess)':''}`),odds&&e.reply&&el('div',{className:'odds'},`Their answer: ${pct(e.reply)}`)))}
+ f.replaceChildren(...out);f.scrollTop=f.scrollHeight;
+ $('asks').replaceChildren(...S.pending.filter(q=>q.here).map(q=>el('div',{className:'ask'},el('p',{},`${q.text} What does ${S.you.name} say?`),el('button',{onclick:()=>send('answer',{id:q.id,yes:true})},'Yes'),el('button',{onclick:()=>send('answer',{id:q.id,yes:false})},'No'))));
+ const p=S.people[sel],draft=$('sayt')?.value??'';
+ $('who').replaceChildren(...[el('h2',{},`${p.name}, ${p.age}`),el('p',{className:'note'},`${p.mood}, at ${p.place}`),el('p',{},p.about),el('p',{className:'note'},`Wants to ${p.want}`),el('h3',{},`How ${p.name} feels about ${S.you.name}`),el('p',{},p.feels),
+  p.here&&el('div',{},...p.actions.map(a=>el('button',{className:'chip',style:'background:var(--lav)',onclick:()=>send('act',{action:a.id,to:sel})},a.label))),
+  p.remembers.length>0&&el('h3',{},'Remembers'),...p.remembers.map(m=>el('p',{className:'note'},m)),
+  el('div',{id:'talk'},...p.talk.slice(-12).map(l=>el('div',{className:'line'+(l.me?' me':'')},l.text))),
+  p.here?el('form',{id:'say',onsubmit:async e=>{e.preventDefault();const t=$('sayt').value.trim();if(t&&await send('talk',{to:sel,text:t})){$('sayt').value='';$('sayt').focus()}}},el('input',{id:'sayt',value:draft,maxLength:500,autocomplete:'off','aria-label':`Say something to ${p.name}`,placeholder:`Say something to ${p.name}`}),el('button',{className:'go'},'Say')):el('p',{className:'note'},`Go to ${p.place} to talk.`)].filter(Boolean));
+ $('story').placeholder=creating?'Describe a new world: where it is, who lives there, what is strange about it.':'Tell your story. For example: I want to start a town where everyone sings instead of talking.';$('tellb').textContent=creating?'Create world':'Make it so';$('create').textContent=creating?'Cancel new world':'New world';lock()}
+$('next').onclick=()=>send('next');$('odds').onchange=draw;$('worlds').onchange=e=>send('world',{world:e.target.value});$('create').onclick=()=>{creating=!creating;draw();$('story').focus()};
+let sure=0;$('reset').onclick=()=>{if(Date.now()-sure<4000){sure=0;$('reset').textContent='Start over';send('reset')}else{sure=Date.now();$('reset').textContent='Erase this story?';setTimeout(()=>$('reset').textContent='Start over',4000)}};
+$('tell').onsubmit=async e=>{e.preventDefault();const t=$('story').value.trim();if(t&&await send(creating?'create':'tell',{text:t})){creating=false;$('story').value='';draw()}};
+fetch('/state').then(r=>r.json()).then(j=>{S=j;draw()});
+</script></body></html>

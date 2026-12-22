@@ -1,0 +1,32 @@
+{
+  "name": "The Bay",
+  "premise": "The year is 2086. Machines made nearly everything cheap, rejuvenation keeps everyone looking about 28 whatever their age, and nobody has to work. {you} slept for 60 years in a storage room and has just woken up.",
+  "tone": "Warm, funny, and optimistic. Mostly good things happen. The sad parts are human-sized. No villains.",
+  "you": { "name": "Robin", "age": 26, "about": "Woke up after 60 years asleep. Everyone is curious about you.", "place": "your_place", "money": 612 },
+  "places": [
+    { "id": "your_place", "name": "{you}'s place", "about": "A small round house that grew here last week.", "things": [ { "id": "fridge", "about": "a fridge covered in photos", "use": "adds a photo to the fridge" }, { "id": "piano", "about": "an $11 piano", "use": "plays the only song they know on the piano" } ] },
+    { "id": "second_cup", "name": "Second Cup", "about": "A harbor café. Coffee is 5 cents from the machine or $6 from a person.", "things": [ { "id": "coffee", "about": "the six-dollar coffee", "use": "makes coffee by hand, slowly, and a bit badly" } ] },
+    { "id": "nells_porch", "name": "Nell's porch", "about": "String lights, a swing, and a view of the water.", "things": [ { "id": "bike", "about": "a child's bike with a working bell", "use": "oils the old bike and rings its bell" } ] },
+    { "id": "easy_valley", "name": "Easy Valley", "about": "Small houses, no screens, sheep. Nobody hurries.", "things": [ { "id": "hammock", "about": "a wide hammock", "use": "falls asleep in the hammock" }, { "id": "sheep", "about": "some opinionated sheep", "use": "feeds the sheep and loses an argument with one" } ] },
+    { "id": "deep_end", "name": "The Deep End", "about": "Dim, comfortable lounges where people live in virtual worlds.", "things": [ { "id": "headset", "about": "a headset with a whole ocean in it", "use": "disappears into a headset for hours" }, { "id": "plant", "about": "a neglected plant", "use": "waters the plant nobody waters" } ] },
+    { "id": "launch_point", "name": "Launch Point", "about": "A beach by the rocket pads, next to a practice Mars.", "things": [ { "id": "launch", "about": "tonight's launch", "use": "watches a rocket go up and says nothing for a while" }, { "id": "mars_house", "about": "the practice Mars house", "use": "practices living on Mars, ten steps from the ice cream stand" } ] }
+  ],
+  "residents": [
+    { "id": "nell", "name": "Nell", "age": 70, "place": "nells_porch", "about": "{you}'s little sister, who was 10 when {you} went to sleep. Two grown kids, a quick temper, and sixty years of things to say.", "want": "get {you} to explain signing up to sleep", "later": ["teach {you} to ride no-hands", "host a dinner with nobody arguing"], "traits": { "warmth": 7, "boldness": 9, "jealousy": 6, "playfulness": 6, "restlessness": 5 } },
+    { "id": "odessa", "name": "Odessa", "age": 94, "place": "second_cup", "about": "Sharp, elegant, and in love for the first time in decades. She won't say with whom.", "want": "say one true thing to the person she likes", "later": ["learn to be bad at something in public", "write a letter she actually sends"], "traits": { "warmth": 6, "boldness": 4, "jealousy": 7, "playfulness": 8, "restlessness": 3 } },
+    { "id": "teo", "name": "Teo", "age": 31, "place": "second_cup", "about": "Makes crooked, beautiful chairs by hand. Talented at everything and scared that none of it matters.", "want": "finish a chair somebody will cry over", "later": ["sell one chair to a stranger", "stop asking whether it's good"], "traits": { "warmth": 8, "boldness": 3, "jealousy": 4, "playfulness": 4, "restlessness": 6 } },
+    { "id": "bo", "name": "Bo", "age": 130, "place": "easy_valley", "about": "Has outlived three careers and two marriages. Owns four shirts. Impossible to rush.", "want": "finally learn to whistle", "later": ["name every sheep", "tell someone about his second wife"], "traits": { "warmth": 9, "boldness": 5, "jealousy": 1, "playfulness": 6, "restlessness": 1 } },
+    { "id": "ines", "name": "Ines", "age": 58, "place": "launch_point", "about": "Leaves for Mars in the spring, for good. Brave about everything except goodbyes.", "want": "pass the last habitat test", "later": ["choose the one thing she'll take to Mars", "say goodbye properly to somebody"], "traits": { "warmth": 6, "boldness": 9, "jealousy": 3, "playfulness": 5, "restlessness": 10 } },
+    { "id": "kit", "name": "Kit", "age": 41, "place": "deep_end", "about": "A legend in virtual worlds and a stranger in this one. Funny, guarded, and lonelier than they let on.", "want": "finish building an ocean nobody has seen", "later": ["stay outside for one whole day", "show somebody the ocean"], "traits": { "warmth": 4, "boldness": 3, "jealousy": 5, "playfulness": 9, "restlessness": 4 } }
+  ],
+  "bonds": [
+    { "a": "nell", "b": "you", "status": "family", "closeness": 70, "tension": 28, "note": "They are siblings. Nell waited sixty years for {you} to wake up." },
+    { "a": "odessa", "b": "teo", "closeness": 55, "spark": 52, "back": { "closeness": 50, "spark": 24 }, "note": "She drinks her coffee wherever he is working." },
+    { "a": "ines", "b": "kit", "closeness": 45, "spark": 30, "tension": 20, "note": "They nearly dated once. Kit didn't show up." },
+    { "a": "nell", "b": "bo", "closeness": 60, "note": "Old friends." },
+    { "a": "nell", "b": "odessa", "closeness": 50, "note": "They share all the gossip." },
+    { "a": "teo", "b": "bo", "closeness": 45, "note": "Bo owns Teo's first chair. It wobbles." },
+    { "a": "odessa", "b": "you", "closeness": 18, "spark": 22 }, { "a": "teo", "b": "you", "closeness": 15, "spark": 22 },
+    { "a": "ines", "b": "you", "closeness": 15, "spark": 26 }, { "a": "kit", "b": "you", "closeness": 12, "spark": 20 }, { "a": "bo", "b": "you", "closeness": 20, "spark": 10 }
+  ]
+}

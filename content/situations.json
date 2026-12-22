@@ -1,0 +1,12 @@
+[
+  { "name": "Crush confesses", "state": "Someone {name} has known for a month, and likes, nervously says: \"I think about you all the time. Do you ever think about me?\"", "ask": "What does {name} do?",
+    "options": { "say_it_back": "Admit they feel the same, right away", "joke": "Make a joke to dodge it", "slow": "Say they need time to think", "decline": "Say they only want to be friends", "kiss": "Kiss them instead of answering" } },
+  { "name": "Partner gets close", "state": "At a party, {name} sees their partner laughing with an attractive ex, one hand on the ex's arm.", "ask": "What does {name} do?",
+    "options": { "join": "Walk over and join in cheerfully", "confront": "Confront their partner about it", "sulk": "Go quiet and leave early", "ignore": "Think nothing of it and keep dancing", "flirt": "Flirt with somebody else" } },
+  { "name": "A free day", "state": "{name} wakes up with nothing planned, nobody expecting them, and perfect weather.", "ask": "How does {name} spend the day?",
+    "options": { "make": "Make something with their hands", "people": "Round up friends for a big lunch", "nap": "Nap, eat, nap again", "adventure": "Go somewhere they've never been", "project": "Work alone on their big project" } },
+  { "name": "Friend lets them down", "state": "A close friend forgot something important to {name}, and has not noticed yet.", "ask": "What does {name} do?",
+    "options": { "say": "Tell the friend plainly that it hurt", "hide": "Say nothing and stay hurt", "forgive": "Let it go without a second thought", "tease": "Tease the friend about it in front of others", "gossip": "Complain about it to somebody else" } },
+  { "name": "Asked to leave home", "state": "The person {name} loves is moving far away for good and asks {name} to come.", "ask": "What does {name} do?",
+    "options": { "go": "Go with them", "stay": "Stay, and end it", "distance": "Stay, and try long distance", "beg": "Ask them not to leave", "delay": "Promise to follow later" } }
+]

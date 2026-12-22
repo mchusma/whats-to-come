@@ -1,0 +1,250 @@
+{
+ "name": "Overtime",
+ "premise": "Nobody needs a job any more, so people who miss having one run a pretend company called Halden & Pym. There are targets, a photocopier, and rivalries. Nobody knows what the company makes, and asking is considered rude.",
+ "tone": "Deadpan office comedy with real feelings underneath. Everyone is here by choice, and everyone takes it very seriously.",
+ "you": {
+  "name": "Robin",
+  "age": 26,
+  "about": "The new hire. The only person here who once had a real job.",
+  "place": "open_plan",
+  "money": 90
+ },
+ "places": [
+  {
+   "id": "open_plan",
+   "name": "The open plan",
+   "about": "Forty desks for five people.",
+   "things": [
+    {
+     "id": "spreadsheet",
+     "about": "a spreadsheet of unknown purpose",
+     "use": "adds a column to the spreadsheet and feels better"
+    }
+   ]
+  },
+  {
+   "id": "meeting_room",
+   "name": "Meeting Room B",
+   "about": "There is no Meeting Room A.",
+   "things": [
+    {
+     "id": "whiteboard",
+     "about": "a whiteboard that says SYNERGY?",
+     "use": "underlines a word on the whiteboard"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "The kitchen",
+   "about": "Passive-aggressive notes and one good mug.",
+   "things": [
+    {
+     "id": "mug",
+     "about": "the one good mug",
+     "use": "gets to the good mug first"
+    }
+   ]
+  },
+  {
+   "id": "stairwell",
+   "name": "The stairwell",
+   "about": "Where the real conversations happen.",
+   "things": [
+    {
+     "id": "window",
+     "about": "a window that almost opens",
+     "use": "stares out of the window and imagines a commute"
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "call_meeting": {
+   "target": "none",
+   "about": "Call a meeting that could have been a message",
+   "say": "{a} calls a meeting. It has an agenda, and the agenda is 'agenda'.",
+   "lean": {
+    "boldness": 0.3
+   },
+   "weight": 2,
+   "effect": {
+    "mood": "important"
+   }
+  },
+  "take_credit": {
+   "target": "person",
+   "label": "Take credit",
+   "about": "Take credit for {b}'s work",
+   "say": "{a} takes credit for something {b} did.",
+   "base": -0.6,
+   "lean": {
+    "boldness": 0.25,
+    "warmth": -0.35
+   },
+   "weight": 3,
+   "effect": {
+    "closeness": -6,
+    "tension": 26,
+    "mood": "wronged"
+   },
+   "self": {
+    "mood": "smug"
+   }
+  },
+  "praise": {
+   "target": "person",
+   "label": "Give a glowing review",
+   "about": "Give {b} a glowing performance review",
+   "say": "{a} gives {b} a glowing review.",
+   "lean": {
+    "warmth": 0.3
+   },
+   "weight": 2,
+   "effect": {
+    "closeness": 7,
+    "tension": -5,
+    "mood": "proud"
+   }
+  }
+ },
+ "residents": [
+  {
+   "id": "petra",
+   "name": "Petra",
+   "age": 88,
+   "place": "meeting_room",
+   "about": "The boss, because she got here first. Terrifying in meetings, tender in stairwells.",
+   "want": "hit the quarterly target, whatever it is",
+   "later": [
+    "find a successor",
+    "take one day off"
+   ],
+   "traits": {
+    "warmth": 4,
+    "boldness": 10,
+    "jealousy": 6,
+    "playfulness": 2,
+    "restlessness": 8
+   }
+  },
+  {
+   "id": "anders",
+   "name": "Anders",
+   "age": 45,
+   "place": "open_plan",
+   "about": "Desperate for a promotion to a job he can't describe. Kind when nobody is looking.",
+   "want": "get promoted",
+   "later": [
+    "work out what the company makes"
+   ],
+   "traits": {
+    "warmth": 5,
+    "boldness": 7,
+    "jealousy": 9,
+    "playfulness": 4,
+    "restlessness": 7
+   }
+  },
+  {
+   "id": "mirela",
+   "name": "Mirela",
+   "age": 63,
+   "place": "kitchen",
+   "about": "Runs the social committee like a small government. Knows everything about everyone.",
+   "want": "make the office party unforgettable",
+   "later": [
+    "find out who writes the kitchen notes"
+   ],
+   "traits": {
+    "warmth": 8,
+    "boldness": 6,
+    "jealousy": 4,
+    "playfulness": 9,
+    "restlessness": 5
+   }
+  },
+  {
+   "id": "tom",
+   "name": "Tomasz",
+   "age": 112,
+   "place": "stairwell",
+   "about": "Has resigned eleven times and always comes back on Monday. A romantic pretending to be a cynic.",
+   "want": "write a resignation letter good enough to use",
+   "later": [
+    "stay for someone, and admit it"
+   ],
+   "traits": {
+    "warmth": 7,
+    "boldness": 3,
+    "jealousy": 5,
+    "playfulness": 6,
+    "restlessness": 2
+   }
+  }
+ ],
+ "bonds": [
+  {
+   "a": "petra",
+   "b": "tom",
+   "status": "exes",
+   "closeness": 60,
+   "spark": 48,
+   "tension": 30,
+   "back": {
+    "closeness": 62,
+    "spark": 60,
+    "tension": 15
+   },
+   "note": "They were together for nine years and share a stapler."
+  },
+  {
+   "a": "anders",
+   "b": "petra",
+   "closeness": 35,
+   "tension": 22,
+   "note": "Anders has asked for a promotion six times."
+  },
+  {
+   "a": "mirela",
+   "b": "anders",
+   "closeness": 48,
+   "spark": 40,
+   "back": {
+    "closeness": 45,
+    "spark": 12
+   },
+   "note": "Mirela saves him the good mug."
+  },
+  {
+   "a": "mirela",
+   "b": "tom",
+   "closeness": 55
+  },
+  {
+   "a": "petra",
+   "b": "you",
+   "closeness": 10,
+   "spark": 8
+  },
+  {
+   "a": "anders",
+   "b": "you",
+   "closeness": 15,
+   "spark": 24,
+   "tension": 10
+  },
+  {
+   "a": "mirela",
+   "b": "you",
+   "closeness": 22,
+   "spark": 22
+  },
+  {
+   "a": "tom",
+   "b": "you",
+   "closeness": 15,
+   "spark": 24
+  }
+ ]
+}
