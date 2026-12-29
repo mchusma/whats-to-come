@@ -1,0 +1,7 @@
+leaves.webp is composed from four ambientCG leaf photographs, all CC0 1.0
+(https://docs.ambientcg.com/license/):
+  LeafSet014  https://ambientcg.com/view?id=LeafSet014
+  LeafSet019  https://ambientcg.com/view?id=LeafSet019
+  LeafSet022  https://ambientcg.com/view?id=LeafSet022
+  LeafSet024  https://ambientcg.com/view?id=LeafSet024
+The grass blades, petals and palm frond outline were drawn for this game.

@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- One picture of named things, drawn from the real code: sheet.html?sheet=buildings
+     make.mjs opens this in a browser and saves what it shows. The game never uses it.
+     document.title is 'done' when it is ready, and window.lists holds every name. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>drawing</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Outfit;src:url(/shared/outfit.ttf);font-weight:100 900}
+body{margin:0;padding:14px;background:#fbf7ee;color:#1d2b36;font:600 16px/1.2 Outfit,system-ui,sans-serif;display:grid;grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:14px 10px;align-content:start}
+figure{margin:0;text-align:center}
+canvas,img{display:block;width:100%;border-radius:10px;margin-bottom:5px}
+small{display:block;font-size:13px;font-weight:450;color:#5b6973}
+/* The way back to the game, which other pages need. */
+body>a{display:none!important}
+</style>
+</head>
+<body>
+<script type="module">
+import * as T from '/worlds/chris/web/vendor/three.js'
+import {loadBlocks,blockList,alone} from '/worlds/chris/web/blocks-alone.js'
+import {solidUniforms} from '/worlds/chris/web/surfaces.js'
+import {realFor,realKinds} from '/worlds/chris/web/land-real.js'
+import {grounds} from '/worlds/chris/web/land-terrain.js'
+import {looks} from '/worlds/chris/web/land-plants.js'
+import {weatherNames} from '/worlds/chris/web/weather.js'
+import {clay,creature,shapes,styles,hats,props,colors} from '/shared/clay.js'
+import {piece} from './pieces.js'
+
+const wait=ms=>new Promise(done=>setTimeout(done,ms))
+const asked=new URLSearchParams(location.search),sheet=asked.get('sheet')??'buildings'
+await loadBlocks()
+const blocks=blockList().map(({name,group,about,options,size})=>({name,group,about,options,size}))
+// 'ring' is a swim ring worn round the middle, so clay.js keeps it apart from what is held.
+const holding=[...Object.keys(props),'ring']
+window.lists={blocks,shapes:Object.keys(shapes),styles:Object.keys(styles),hats:Object.keys(hats),holding,colors,
+  materials:realKinds,grounds:Object.keys(grounds),trees:Object.keys(looks),weather:weatherNames}
+
+function studio(wide,high){
+  const canvas=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+  renderer.setSize(wide,high,false);renderer.toneMapping=T.ACESFilmicToneMapping
+  if(sheet==='nature')renderer.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),0)]
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,wide/high,.1,600),box=new T.Box3(),middle=new T.Vector3(),size=new T.Vector3()
+  const sun=new T.DirectionalLight('#ffe8ca',3.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0002
+  const floor=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.ShadowMaterial({color:'#3a3126',opacity:.26}))
+  floor.receiveShadow=true
+  scene.add(new T.HemisphereLight('#dcecff','#c99a78',1.8),sun,sun.target,floor)
+  // A plain sky behind, so fire and glass have something to shine on.
+  const paper=document.createElement('canvas');paper.width=2;paper.height=128
+  const pen=paper.getContext('2d'),fade=pen.createLinearGradient(0,0,0,128)
+  fade.addColorStop(0,'#9cc7dc');fade.addColorStop(1,'#e7dcc6');pen.fillStyle=fade;pen.fillRect(0,0,2,128)
+  const sky=new T.CanvasTexture(paper);sky.colorSpace=T.SRGBColorSpace;scene.background=sky
+  // Chrome and glass need something to mirror.
+  const room=new T.Scene();room.background=new T.Color('#b9d5e4')
+  for(const [color,x,y,z,w] of [['#ffffff',-4,7,4,6],['#8a7a66',0,-6,0,18]]){
+    const m=new T.Mesh(new T.BoxGeometry(w,1,w),new T.MeshBasicMaterial({color}));m.position.set(x,y,z);room.add(m)
+  }
+  const maker=new T.PMREMGenerator(renderer),mirror=maker.fromScene(room,.04);maker.dispose()
+  scene.environment=mirror.texture;scene.environmentIntensity=.55
+  // thing: {group, size, tick, close}. turn is which side it is seen from.
+  return async function draw(b,turn=.55,tilt=.24){
+    scene.add(b.group)
+    try{
+      // What is far away looks plain, so stand near while the pieces are chosen.
+      const [w,h,d]=b.size,far=Math.hypot(w,h,d)
+      camera.position.set(far*.6,h*.7+far*.25,far);camera.updateMatrixWorld()
+      // Characters make their fine version a piece at a time, a little apart.
+      if(b.tick)for(let i=0;i<(sheet==='characters'?60:4);i++){b.tick(camera,sheet==='characters'?.02:.12);await wait(22)}
+      scene.updateMatrixWorld(true)
+      box.makeEmpty()
+      b.group.traverse(m=>{if(m.isMesh&&m.visible&&m.count!==0&&!m.material.transparent){
+        if(m.isInstancedMesh)m.computeBoundingBox()
+        const g=m.isInstancedMesh?m.boundingBox:(m.geometry.boundingBox??(m.geometry.computeBoundingBox(),m.geometry.boundingBox))
+        if(g&&Number.isFinite(g.min.x)&&!hidden(m,b.group))box.union(g.clone().applyMatrix4(m.matrixWorld))
+      }})
+      if(box.isEmpty())box.set(new T.Vector3(-w/2,0,-d/2),new T.Vector3(w/2,h,d/2))
+      // Stones and trunks go down into the ground.
+      if(sheet==='nature')box.min.y=0
+      box.getCenter(middle);box.getSize(size)
+      const reach=size.length()/2,shade=sun.shadow.camera
+      sun.shadow.normalBias=reach*.004
+      floor.position.set(middle.x,box.min.y+.005,middle.z);floor.scale.setScalar(reach*8)
+      sun.position.set(-5,8,9).setLength(reach*3).add(middle);sun.target.position.copy(middle)
+      Object.assign(shade,{left:-reach*1.2,right:reach*1.2,top:reach*1.2,bottom:-reach*1.2,near:.1,far:reach*7});shade.updateProjectionMatrix()
+      // From a little above and to one side, just near enough to fill the picture.
+      const from=new T.Vector3(Math.sin(turn)*Math.cos(tilt),Math.sin(tilt),Math.cos(turn)*Math.cos(tilt)),aim=middle.clone(),p=new T.Vector3()
+      const high=Math.tan(camera.fov*Math.PI/360),wide=high*camera.aspect,side=new T.Vector3(),up=new T.Vector3()
+      camera.position.copy(aim).add(from);camera.lookAt(aim);camera.updateMatrixWorld()
+      camera.matrixWorld.extractBasis(side,up,p)
+      const corners=[box.min.x,box.max.x].flatMap(x=>[box.min.y,box.max.y].flatMap(y=>[box.min.z,box.max.z].map(z=>new T.Vector3(x,y,z))))
+      let away=reach*5
+      for(let i=0;i<8;i++){
+        const seen=new T.Box2(),flat=new T.Vector2()
+        away=0
+        for(const c of corners){p.copy(c).sub(aim);away=Math.max(away,p.dot(from)+Math.max(Math.abs(p.dot(side))/wide,Math.abs(p.dot(up))/high)/.88)}
+        for(const c of corners){p.copy(c).sub(aim);const deep=away-p.dot(from);seen.expandByPoint(flat.set(p.dot(side)/deep,p.dot(up)/deep))}
+        aim.addScaledVector(side,(seen.min.x+seen.max.x)/2*away*.7).addScaledVector(up,(seen.min.y+seen.max.y)/2*away*.7)
+      }
+      camera.position.copy(from).multiplyScalar(away*1.02).add(aim);camera.lookAt(aim);camera.updateMatrixWorld()
+      b.tick?.(camera,.016)
+      renderer.render(scene,camera)
+      // Colored pictures load after the first drawing.
+      await wait(60)
+      renderer.render(scene,camera)
+      return canvas
+    }finally{b.close?.();b.group.removeFromParent()}
+  }
+}
+const hidden=(m,top)=>{for(let o=m;o&&o!==top;o=o.parent)if(!o.visible)return true;return false}
+
+// The brick, wood and stone arrive a little later than the shapes.
+const brick=solidUniforms('brick')
+for(let i=0;i<150&&!brick.pages.value;i++)await wait(100)
+
+const show=(name,picture,note)=>{
+  const figure=document.createElement('figure')
+  figure.append(picture,name)
+  if(note){const small=document.createElement('small');small.append(note);figure.append(small)}
+  document.body.append(figure)
+}
+const clayOne=options=>({group:new T.Group().add(creature({style:'lump',mouth:'open',extra:'',hat:'',holding:'',wave:false,seed:3,...options})),size:[1.6,2.1,1.5]})
+const tint=i=>Object.keys(colors)[i*7%19],real=realFor('library')
+const plain=['teal','orange','violet','sky','coral','green','mustard','pink','cobalt']
+// How many across, and what to draw: [name, how to make it, a smaller line].
+const sheets={
+  shapes:[6,()=>lists.shapes.map((shape,i)=>[shape,()=>clayOne({shape,color:tint(i)})])],
+  styles:[6,()=>lists.styles.map((style,i)=>[style,()=>({group:new T.Group().add(creature({...style==='tiny'||style==='noodle'?{}:{shape:'bear'},style,color:plain[i%9],second:'cream',hat:'',holding:'',wave:false,seed:3})),size:[1.6,2.1,1.5]})])],
+  hats:[5,()=>lists.hats.map((hat,i)=>[hat,()=>clayOne({shape:'plain',hat,color:plain[i%9],second:plain[(i+4)%9]})])],
+  holding:[5,()=>lists.holding.map((held,i)=>[held,()=>clayOne({shape:'cat',holding:held,color:plain[(i+2)%9],second:plain[(i+6)%9]})])],
+  colors:[7,()=>Object.entries(colors).map(([name,code])=>[name,()=>clayOne({shape:'bear',color:name}),code])],
+  materials:[6,()=>lists.materials.map(kind=>[kind,()=>({group:piece(kind,real(kind),{T,real,clay}),size:[3,3,3]})])]
+}
+const [across,list]=sheets[sheet]??[{buildings:5,vehicles:5,nature:5,fun:5}[sheet]??6,()=>blocks.filter(b=>b.group===sheet).map(b=>[b.name,()=>({...alone(b.name),size:b.size})])]
+document.body.style.setProperty('--across',across)
+const photos=asked.get('photos')
+if(photos)for(const [name,file,note] of JSON.parse(photos)){
+  const picture=new Image();picture.src=file;await picture.decode();show(name,picture,note)
+  document.body.style.setProperty('--across',asked.get('across')??3)
+}
+else{
+  const wide=Math.round(1600/across),high=Math.round(wide*.8),draw=studio(wide,high)
+  for(const [name,make,note] of list()){
+    const copy=document.createElement('canvas');copy.width=wide;copy.height=high
+    try{copy.getContext('2d').drawImage(await draw(make(),...sheet in sheets&&sheet!=='materials'?[.3,.12]:name==='cactus'?[0]:[]),0,0)}catch(e){console.error(name,e)}
+    show(name,copy,note)
+  }
+}
+await document.fonts.ready
+document.title='done'
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 157">
+<defs>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#59d0db"/><stop offset="1" stop-color="#153755"/></linearGradient>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#fffadc"/><stop offset=".72" stop-color="#fffbed"/><stop offset="1" stop-color="#86c6cb"/></linearGradient>
+ <g id="wheel"><circle r="26" fill="#1b2734"/><circle r="16" fill="#a7eef3"/><circle r="10" fill="#326679"/><circle r="6" fill="#efca65"/></g>
+</defs>
+<ellipse cx="135" cy="143" rx="126" ry="9" fill="#06162b" opacity=".65"/>
+<g stroke="#12263b" stroke-width="4">
+<path d="M12 92Q12 7 110 7h34q62 0 93 62Q285 109 248 129H30Q8 124 12 92Z" fill="url(#body)"/>
+<path d="M28 81Q35 18 108 18h38Q198 18 225 81Z" fill="url(#glass)"/>
+<path d="M62 80q2-25 22-25t28 25" fill="#51ccc3"/>
+<circle cx="85" cy="50" r="19" fill="#f7c790"/>
+<path d="M67 64Q46 36 77 28Q101 23 106 46L91 41 80 56v11Z" fill="#1b998f"/>
+<path d="M119 80q2-21 25-21t29 21" fill="#ff7a26"/>
+<circle cx="148" cy="50" r="20" fill="#ffd19c"/>
+<path d="M129 59l-9-14 6-2-4-10 10 2 9-11 6 5q19-7 24 13l-22-3-7 13z" fill="#233341"/>
+<path d="M13 99h245v10H13z" fill="#ff9c25"/>
+</g>
+<circle cx="96" cy="51" r="3"/><circle cx="158" cy="50" r="3"/>
+<rect x="229" y="90" width="28" height="12" rx="6" fill="#fff6b0"/>
+<rect x="10" y="84" width="18" height="14" rx="6" fill="#ff5045"/>
+<use href="#wheel" x="64" y="122"/><use href="#wheel" x="207" y="122"/>
+</svg>

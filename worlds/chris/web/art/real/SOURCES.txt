@@ -1,0 +1,48 @@
+All photo textures here are CC0 1.0 (public domain): https://creativecommons.org/publicdomain/zero/1.0/
+Resized, recoloured to a neutral mean and repacked for this game.
+The game loads them as 512 px tiles in two tall strips: color-512.webp (color) and detail-512.webp (normal, roughness, height).
+index.json says which tile is which. The LEAVES section covers the leaf atlas.
+
+teak: weathered_brown_planks, https://polyhaven.com/a/weathered_brown_planks (Poly Haven, CC0)
+siding: WoodSiding009, https://ambientcg.com/view?id=WoodSiding009 (ambientCG, CC0)
+stucco: white_stucco, https://polyhaven.com/a/white_stucco (Poly Haven, CC0)
+paving: patio_tiles, https://polyhaven.com/a/patio_tiles (Poly Haven, CC0)
+concrete: concrete_floor_worn_001, https://polyhaven.com/a/concrete_floor_worn_001 (Poly Haven, CC0)
+grass: Grass005, https://ambientcg.com/view?id=Grass005 (ambientCG, CC0)
+sand: dense_sand, https://polyhaven.com/a/dense_sand (Poly Haven, CC0)
+rock: Rock030, https://ambientcg.com/view?id=Rock030 (ambientCG, CC0)
+bark: japanese_camphor_bark, https://polyhaven.com/a/japanese_camphor_bark (Poly Haven, CC0)
+canvas: rough_linen, https://polyhaven.com/a/rough_linen (Poly Haven, CC0)
+brick: red_brick, https://polyhaven.com/a/red_brick (Poly Haven, CC0)
+shingle: WoodSiding011, https://ambientcg.com/view?id=WoodSiding011 (ambientCG, CC0)
+limestone: sandstone_blocks_08, https://polyhaven.com/a/sandstone_blocks_08 (Poly Haven, CC0)
+asphalt: asphalt_04, https://polyhaven.com/a/asphalt_04 (Poly Haven, CC0)
+redsoil: red_sand, https://polyhaven.com/a/red_sand (Poly Haven, CC0)
+soil: brown_mud_dry, https://polyhaven.com/a/brown_mud_dry (Poly Haven, CC0)
+gravel: gravel_floor_02, https://polyhaven.com/a/gravel_floor_02 (Poly Haven, CC0)
+meadow: Grass004, https://ambientcg.com/view?id=Grass004 (ambientCG, CC0)
+rooftile: clay_roof_tiles_02, https://polyhaven.com/a/clay_roof_tiles_02 (Poly Haven, CC0)
+metalroof: box_profile_metal_sheet, https://polyhaven.com/a/box_profile_metal_sheet (Poly Haven, CC0)
+palmbark: palm_bark, https://polyhaven.com/a/palm_bark (Poly Haven, CC0)
+rope: Rope001, https://ambientcg.com/view?id=Rope001 (ambientCG, CC0)
+varnish: sapele_veneer, https://polyhaven.com/a/sapele_veneer (Poly Haven, CC0)
+metal: Metal009, https://ambientcg.com/view?id=Metal009 (ambientCG, CC0)
+wood: teak_veneer, https://polyhaven.com/a/teak_veneer (Poly Haven, CC0)
+snow: Snow010A, https://ambientcg.com/view?id=Snow010A (ambientCG, CC0)
+drystone: stone_wall, https://polyhaven.com/a/stone_wall (Poly Haven, CC0)
+path: grass_path_2, https://polyhaven.com/a/grass_path_2 (Poly Haven, CC0)
+desert: gravelly_sand, https://polyhaven.com/a/gravelly_sand (Poly Haven, CC0)
+dune: aerial_beach_01, https://polyhaven.com/a/aerial_beach_01 (Poly Haven, CC0)
+
+LEAVES
+leaf (layer 30) is arranged from single leaves of:
+  LeafSet022, https://ambientcg.com/view?id=LeafSet022 (ambientCG, CC0)
+  LeafSet023, https://ambientcg.com/view?id=LeafSet023 (ambientCG, CC0)
+  LeafSet024, https://ambientcg.com/view?id=LeafSet024 (ambientCG, CC0)
+leaf-atlas.webp (512 px cells: ivy, fern / grass, seed heads) is arranged from:
+  LeafSet013, https://ambientcg.com/view?id=LeafSet013 (ambientCG, CC0)
+  LeafSet017, https://ambientcg.com/view?id=LeafSet017 (ambientCG, CC0)
+  LeafSet029, https://ambientcg.com/view?id=LeafSet029 (ambientCG, CC0)
+  Foliage001, https://ambientcg.com/view?id=Foliage001 (ambientCG, CC0)
+  Foliage002, https://ambientcg.com/view?id=Foliage002 (ambientCG, CC0)
+leaves.webp was made separately, also from ambientCG CC0 leaf photos; map-*.jpg are covered by SOURCES-map.txt.

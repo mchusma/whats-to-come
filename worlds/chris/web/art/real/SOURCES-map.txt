@@ -1,0 +1,7 @@
+map-detail.jpg and map-patches.jpg are packed from four Poly Haven photo textures, all CC0 1.0
+(https://polyhaven.com/license):
+  Aerial Grass Rock   https://polyhaven.com/a/aerial_grass_rock
+  Aerial Rocks 04     https://polyhaven.com/a/aerial_rocks_04
+  Cliff Side          https://polyhaven.com/a/cliff_side
+  Aerial Ground Rock  https://polyhaven.com/a/aerial_ground_rock
+Each color channel is the brightness, or the greenness, of one photo.

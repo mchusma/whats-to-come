@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>What’s to Come</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143848">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="art/sun.svg">
+  <link rel="preload" href="art/outfit.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="neighborhood.css">
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <main id="game" aria-label="What’s to Come">
+    <div id="view">
+      <canvas id="plaza" hidden aria-label="The island in 3D. Tap to walk, or drag to steer"></canvas>
+      <div id="points"></div>
+    </div>
+    <div id="hud" inert>
+      <button id="location" class="plate" title="Wait for sunset"><img src="art/sun.svg" alt=""><span><b id="place">What’s to Come</b><span id="clock">Day 1　·　9:00 AM</span></span></button>
+      <button id="car" class="plate" hidden></button>
+      <div id="mission"></div>
+      <nav>
+        <button class="round" id="map" aria-label="Island map" title="Island map (M)"></button>
+        <button class="round" id="book" aria-label="Field journal" title="Field journal (J)"></button>
+        <button class="round" id="menu" aria-label="Settings and controls" title="Settings (Esc)"></button>
+      </nav>
+      <div id="controls">
+        <button id="act" hidden class="action"></button>
+        <button class="round" id="ride" aria-label="Ride hoverboard" title="Hoverboard (R)"></button>
+      </div>
+      <div id="stick"><i></i></div>
+    </div>
+    <div id="challenge" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="overlay"></dialog>
+    <div id="curtain"></div>
+  </main>
+  <audio id="music" loop preload="none" src="art/sunrise.mp3"></audio>
+  <script src="speed.js"></script>
+  <script type="module" src="../../../shared/travel.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

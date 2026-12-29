@@ -1,0 +1,48 @@
+.photo-dive{position:absolute;inset:0;isolation:isolate;pointer-events:auto;touch-action:none;background:radial-gradient(ellipse at 50% 40%,transparent 45%,#00203835 82%,#00142c91 102%)}
+.photo-dive header,.photo-dive footer{display:flex;align-items:center;position:absolute;z-index:1;gap:18px;background:linear-gradient(160deg,#052a42dc,#06233edb);color:#fffef1;box-shadow:0 5px 24px #001c351f;border:1px solid #c1f5fb47;pointer-events:none}
+.photo-dive header{left:var(--left);top:var(--top);padding:9px 18px;font-size:18px;font-weight:600;min-height:44px;border-radius:28px}
+.photo-dive header b{color:#ffdc8c;font-size:16px}
+.photo-dive footer{left:50%;translate:-50%;bottom:var(--bottom);font-weight:500;white-space:nowrap;border-radius:23px;padding:10px 13px 10px 22px}
+.reef-roll{display:flex;gap:6px}
+.reef-roll i{width:60px;height:40px;border:1px solid #bdfaff75;border-radius:10px;color:#b3d2db;display:grid;place-items:center;font-style:normal;overflow:hidden;font-size:14px}
+.reef-roll img{width:100%;height:100%;object-fit:cover}
+.reef-target{position:absolute;top:0;left:0;touch-action:none;border-radius:36%;transition:opacity .3s}
+.reef-target:disabled{pointer-events:none;opacity:0}
+.reef-target:after,.reef-target:before{position:absolute;content:'';height:18px;width:18px;opacity:0;transition:opacity .22s;border:3px solid #fff9de;border-radius:6px}
+.reef-target:before{top:2px;left:2px;border-right:none;border-bottom:none}
+.reef-target:after{bottom:2px;right:2px;border-top:none;border-left:none}
+.reef-target:is(:hover,:focus-visible,:disabled):before,.reef-target:is(:hover,:focus-visible,:disabled):after{opacity:1}
+.reef-print{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:9px 0 19px}
+.reef-print figure{margin:0;padding:5px;background:#fff6de;color:#1a4855;border-radius:5px;transform:rotate(-2deg)}
+.reef-print figure:nth-child(2){transform:rotate(2deg)}
+.reef-print img{width:100%;display:block;border-radius:3px}
+.reef-print figcaption{text-align:center;font-size:clamp(11px,2.5vw,15px);font-weight:600;padding-top:4px}
+@media(max-width:540px){
+  .photo-dive footer{flex-direction:column-reverse;padding:10px 16px 12px;gap:6px;font-size:15px}
+  .reef-print{gap:4px}
+  .reef-print figure{padding:3px}
+}
+@media(max-height:480px){
+  .photo-dive header{font-size:15px;min-height:36px}
+  .photo-dive footer{flex-direction:row;padding:6px 12px 6px 18px;font-size:14px}
+  .reef-roll i{width:42px;height:28px;border-radius:7px}
+}
+
+.surf-course{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+.surf-course header,.surf-helm{position:absolute;left:var(--left);top:var(--top);font-weight:600;color:#fffcf1;background:var(--navy);border:1px solid #bfead479;border-radius:26px;padding:13px 21px;overflow:hidden;box-shadow:0 3px 12px #0b1a2629;pointer-events:none}
+.surf-course header b{color:var(--gold);padding-left:12px}
+.surf-course header i{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#80ffdf;transform-origin:left}
+.surf-helm{left:50%;translate:-50%;top:auto;bottom:var(--bottom);width:min(86%,424px);text-align:center;font-size:15px}
+.surf-track{position:relative;margin:9px 11px 6px;background:#83bab560;box-shadow:0 0 0 2px #102f42;border-radius:20px;height:7px}
+.surf-track span,.surf-track b{position:absolute;top:50%;translate:-50% -50%;border-radius:13px}
+.surf-track span{background:#ffbe38;box-shadow:0 0 8px #ffca6db8;width:24%;height:9px}
+.surf-track b{background:#fffdf3;border:3px solid #145976;width:19px;height:19px}
+.surf-result{position:absolute;left:50%;top:25%;translate:-50%;text-shadow:0 2px 6px #173350b0;font-weight:700;font-size:27px;opacity:0;pointer-events:none}
+
+.kite-club{cursor:crosshair}
+.kite-club .surf-helm{width:max-content;max-width:89%;padding-inline:18px}
+.kite-star{position:absolute;pointer-events:none;translate:-50% -50%;width:clamp(54px,9vmin,78px);aspect-ratio:1;filter:drop-shadow(0 2px 6px #a3552099)}
+.kite-star svg{width:100%;height:100%;fill:#ffbd12;stroke:#fffde6;stroke-width:3;stroke-linejoin:round}
+.kite-star:before{content:"";position:absolute;inset:0;border:2px solid #fffacc;border-radius:50%;background:#ffda5921;animation:breeze 1.83s ease-out infinite}
+@keyframes breeze{0%{transform:scale(.75);opacity:1}100%{transform:scale(1.54);opacity:0}}
+@media(prefers-reduced-motion:reduce){.kite-star:before{animation:none}}

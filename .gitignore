@@ -1,4 +1,6 @@
 .env
+.me
 saves/
 node_modules/
 .DS_Store
+worlds/chris/old/

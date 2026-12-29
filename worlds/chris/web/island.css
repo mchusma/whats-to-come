@@ -1,0 +1,95 @@
+.island-surface{
+  position:absolute;inset:0;pointer-events:auto;touch-action:none;overflow:hidden;
+  --panel:linear-gradient(157deg,#173845f6,#102b3af7);
+  --rim:1px solid #ffffff42;--float:0 3px 12px #09243747,0 1px 2px #0a233678;
+  color:#fffdf3;font-size:15px;line-height:1.2
+}
+.island-surface button{min-height:44px;border-radius:13px;gap:.49em}
+.island-surface button svg{width:20px;height:20px}
+.island-head,.ocean-tools,.island-footer,.ferry-tools,.at-sea{position:absolute;display:flex;align-items:center;gap:8px}
+.island-head{left:var(--left);right:var(--right);top:var(--top);pointer-events:none}
+.island-head button,.ocean-tools,.ferry-tools,.postcard,.at-sea{
+  background:var(--panel);box-shadow:var(--float);border:var(--rim);border-radius:15px
+}
+.island-head button{padding:0 15px}
+.island-head #leaveIsland{padding:0;width:44px;margin-left:auto}
+.ocean-tools{bottom:var(--bottom);right:var(--right);flex-direction:column;gap:0}
+.ocean-tools button{width:44px}
+.ocean-tools button:hover,.ferry-tools button:hover{background-color:#ffffff19}
+.island-footer,.ferry-tools,.at-sea{left:50%;translate:-50%;bottom:var(--bottom);max-width:calc(100% - var(--left) - var(--right))}
+.island-surface #circleIsland,.island-surface #seaLand{
+  color:var(--ink);background:linear-gradient(145deg,#ffe9a1,#ffce73);box-shadow:var(--float);
+  border:1px solid #fffae7;padding:0 19px;min-height:48px;font-size:16px;white-space:nowrap
+}
+.map-pins button{
+  position:absolute;top:0;left:0;padding:5px 10px;min-height:26px;
+  border-radius:18px;background:#112f3aeb;border:var(--rim);
+  font-size:13px;white-space:nowrap;box-shadow:var(--float);line-height:1;
+  transform-origin:top left
+}
+.map-pins button:hover{scale:1;background:#0d2539;outline:2px solid #fff9}
+.map-pins button:after{content:'';position:absolute;inset:-7px -3px -14px}
+.map-pins button:before{content:'';width:7px;height:7px;position:absolute;top:100%;left:50%;translate:-50% -50%;rotate:45deg;background:#122f3c}
+.map-pins .home-port,.map-pins .home-port:before,.map-pins .home-port:hover{background:#ffda7e;color:var(--ink);border-color:#fff5c8}
+.postcard{padding:12px 15px 15px;width:392px;max-width:100%;border-radius:21px}
+.postcard>div{display:flex;align-items:center;gap:8px}
+.postcard strong{font-size:21px}
+.postcard em{font-size:12px;color:#ffe896;font-style:normal}
+.postcard #closePostcard{margin-left:auto;min-height:32px;width:32px}
+.postcard p{margin:2px 0 13px;line-height:1.4;color:#ddedf1}
+.island-actions button{font-size:14px;padding:0 10px;background:#ffffff12;flex:1;white-space:nowrap;border:var(--rim)}
+.island-actions #playHere{background:#adf1ce;color:#103341;flex:2}
+.at-sea-view :is(.ocean-tools,.map-pins,.island-footer,#localMap,#allDestinations){display:none}
+.at-sea{top:var(--top);bottom:auto;padding:10px 18px 12px;gap:9px;white-space:nowrap}
+.at-sea span{font-size:14px;color:#ffdb89}
+.at-sea b{font-weight:500}
+.at-sea>div{position:absolute;left:15px;right:15px;bottom:6px;height:3px;background:#ffffff30}
+.at-sea i{display:block;height:100%;background:#a8f3ca;transform-origin:left center}
+.ferry-tools{padding:5px;gap:4px;white-space:nowrap}
+.ferry-tools button{padding:0 13px}
+.island-surface #seaLand{font-size:15px;min-height:44px}
+@media(max-width:650px),(max-height:500px){
+  .island-surface{font-size:14px}
+  .island-head button{padding:0 10px}
+  .map-pins button{padding:4px 7px;font-size:12px;min-height:24px}
+  .island-surface #circleIsland{padding:0 15px;font-size:15px}
+  .island-footer:has(.postcard:not([hidden])){width:100%}
+  .island-surface:has(.postcard:not([hidden])) .ocean-tools{bottom:calc(var(--bottom) + 181px)}
+  .postcard{padding:9px 11px 11px;margin:auto}
+  .island-actions button,.ferry-tools button,.island-surface #seaLand{padding:0 9px;font-size:13px;gap:6px}
+  .ferry-tools{gap:0}
+  .island-actions{gap:4px}
+  .at-sea{padding:9px 12px 13px}
+}
+@media(max-width:375px){.island-actions svg,.ferry-tools svg{display:none}.postcard strong{font-size:18px}}
+@media(max-height:500px){
+  .ocean-tools,.island-surface:has(.postcard:not([hidden])) .ocean-tools{bottom:var(--bottom)}
+  .postcard p{display:none}
+  .island-footer:has(.postcard:not([hidden])){width:max(340px,50%)}
+}
+
+.telescope,.scope-shade,.signals{position:absolute;inset:0}
+.telescope{pointer-events:auto}
+.scope-shade{background:radial-gradient(ellipse closest-corner,#0c172000 66%,#0612269c 107%,#03122ad9)}
+.scope-leave,.scope-progress,.scope-note{
+  background:#102a3bf5;color:#fffcf1;border:1px solid #ffffff47;border-radius:17px;
+  box-shadow:0 4px 16px #06142447;position:absolute;z-index:1
+}
+.scope-leave{top:var(--top);right:var(--right);width:45px;height:45px}
+.scope-progress,.scope-note{left:50%;translate:-50%;max-width:calc(100% - 2 * var(--pad));padding:12px 18px}
+.scope-progress{top:var(--top);font-size:16px;display:flex;gap:13px;white-space:nowrap}
+.scope-progress b{color:#ffda8b}
+.scope-note{bottom:var(--bottom);width:403px}
+.scope-note h3{margin:0;color:#ffda8b;font-size:20px}
+.scope-note p{font-size:16px;line-height:1.4;margin:5px 0 14px}
+.scope-note button{padding:10px 19px;color:var(--ink);background:#a7eecc;border-radius:11px;min-height:43px}
+.signals button{position:absolute;top:-25px;left:-25px;width:50px;height:50px;border-radius:50%;border:1px solid #ffefd275;box-shadow:inset 0 0 17px #ffd0843b;transform-origin:top left}
+.signals button:hover{scale:1;background:#ffe39427}
+.signals button:not(.found):before{content:'';background:#fffbb8;width:10px;height:10px;border-radius:50%;box-shadow:0 0 5px 3px #ffe8a4,0 0 19px 6px #ff9748}
+.signals button:not(.found):after{content:'';position:absolute;inset:14px;border:1.6px solid #fff2b8;border-radius:50%;animation:beacon 2s ease-out infinite var(--delay)}
+.signals .found{color:#142a3b;background:#b2edcddd;border:8px solid #ffffff26;background-clip:padding-box}
+@keyframes beacon{from{scale:.5;opacity:1}to{scale:2.3;opacity:0}}
+@media(prefers-reduced-motion:reduce){.signals button:not(.found):after{animation:none}}
+@media(max-width:395px){.scope-progress{font-size:14px}}
+@media(max-height:495px){.scope-note{padding:9px 13px;font-size:14px;margin:0}.scope-note p{font-size:14px;margin:3px 0 5px}}
+

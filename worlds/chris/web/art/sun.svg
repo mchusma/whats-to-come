@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2398c1"/><stop offset="1" stop-color="#bafaf0"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff695"/><stop offset="1" stop-color="#ff9928"/></linearGradient>
+    <clipPath id="c"><circle cx="32" cy="32" r="29"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#sky)" stroke="#ffd990" stroke-width="2"/>
+  <g clip-path="url(#c)">
+    <path d="M28 6l4 9 9-6-1 11 11-1-6 9 10 4-10 4 5 9-11-2-1 10-8-7-7 7-1-11-10 2 5-9-10-5 10-3-5-10 11 3z" fill="#ffbf39" stroke="#fff4ac"/>
+    <circle cx="30" cy="31" r="13" fill="url(#gold)" stroke="#fff5a9" stroke-width="2"/>
+    <path d="M-2 38q7-10 16-6 8 2 8 9 9-1 14 8H0M22 61q-1-13 12-14 0-11 11-10 5-15 21-11v36" fill="#fffdf1"/>
+    <path d="M2 43q6-6 14-3l6 5q14-3 18 5 5-9 11-7 4-11 16-9v31H0" fill="#cef2ff"/>
+    <path d="M11 56q9-9 20-3 9-5 16-2 5-4 12-6v21H9" fill="#fffdf1"/>
+  </g>
+</svg>
